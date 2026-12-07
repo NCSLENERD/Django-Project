@@ -25,6 +25,9 @@
         {% endif %} 
         {% empty %} Aucun livre {% endfor %}
              </td>
+			 <td>
+    		<a href="{% url 'app:supprimer_lecteur' lecteur.pk %}">Supprimer</a>
+			</td>
         </tr>
         {% empty %}
         <tr>
