@@ -1,0 +1,36 @@
+{% extends "app/layout.html" %}
+
+
+{% block title %}Lecteur{% endblock %}
+
+
+{% block content %}
+<h1>Lecteur</h1>
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Titre des livres lus</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lecteur in lecteurs %}
+        <tr>
+            <td>{{ lecteur.nom }}</td>
+             <td>
+        {% for livre in lecteur.livres.all %} {{ livre.titre}}
+        {% if not forloop.last %}, 
+        {% endif %} 
+        {% empty %} Aucun livre {% endfor %}
+             </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Aucun lecteur enregistré.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

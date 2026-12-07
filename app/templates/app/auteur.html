@@ -1,0 +1,31 @@
+{% extends "app/layout.html" %}
+
+
+{% block title %}Auteur{% endblock %}
+
+
+{% block content %}
+<h1>Auteurs</h1>
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for auteur in auteurs %}
+        <tr>
+            <td>{{ auteur.nom }}</td>
+            <td>{{ auteur.prenom }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Aucun auteur enregistré.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
