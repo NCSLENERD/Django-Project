@@ -20,6 +20,9 @@
         <tr>
             <td>{{ auteur.nom }}</td>
             <td>{{ auteur.prenom }}</td>
+			<td>
+    			<a href="{% url 'app:supprimer_auteur' auteur.pk %}">Supprimer</a>
+			</td>
         </tr>
         {% empty %}
         <tr>

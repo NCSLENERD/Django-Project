@@ -1,4 +1,4 @@
-from django.shortcuts import render , redirect
+from django.shortcuts import render , redirect , get_object_or_404
 
 from .models import Auteur, Livre, Lecteur
 from .forms import AuteurForm, LivreForm, LecteurForm
@@ -90,3 +90,15 @@ def lecteur_create(request):
         "app/lecteur_form.html",
         {"form": form},
     )
+
+def supprimer_auteur(request, pk):
+    get_object_or_404(Auteur, pk=pk).delete()
+    return redirect("app:auteur")
+
+def supprimer_livre(request, pk):
+    get_object_or_404(Livre, pk=pk).delete()
+    return redirect("app:livre")
+
+def supprimer_lecteur(request, pk):
+    get_object_or_404(Lecteur, pk=pk).delete()
+    return redirect("app:lecteur")

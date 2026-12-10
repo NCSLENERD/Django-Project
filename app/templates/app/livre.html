@@ -1,7 +1,8 @@
 {% extends "app/layout.html" %}
 
 
-{% block title %}Acceuil - Bibliothèque{% endblock %}
+{% block title %}Accuei
+l - Bibliothèque{% endblock %}
 
 
 {% block content %}
@@ -29,6 +30,9 @@
         {% endif %} 
         {% empty %} Aucun lecteur {% endfor %}
              </td>
+			 <td>
+    		<a href="{% url 'app:supprimer_livre' livre.pk %}">Supprimer</a>
+			</td>
         </tr>
         {% empty %}
         <tr>
